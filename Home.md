@@ -1,3 +1,3 @@
 **SelectorView**
-This library is 
+This library is... 
 
