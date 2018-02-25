@@ -1,6 +1,6 @@
-**SelectorView**
-# 
-**Description**
+# **SelectorView**
+
+## **Description**
 
 This library was developed for fast and easy build of a list of attributes for selection.
 
@@ -10,10 +10,30 @@ There many are options to use, like pre-selected attributes, multiple selection,
 the whole appearance. 
 ## 
 
-**Installation**
+## **Installation**
 
+In your root build.gradle file add jitpack:
 
+```
+allprojects {
+    repositories {
+        jcenter()
+        maven { url 'https://jitpack.io' }
+    }
+}
+```
 
+In your app projects build.gradle file add dependency:
+```
+dependencies {
+    compile 'com.github.emilioscy:SelectorView-Android:v0.1.0'
+}
+```
 
+## **Main Functionalities**
 
+1. SelectorView
+2. ActivityForResult
+3. BottomFragmentDialog 
 
+### 1. SelectorView
