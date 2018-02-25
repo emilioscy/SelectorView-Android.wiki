@@ -8,7 +8,6 @@ The main idea is to pass the values that you want to display to the user and get
 
 There many are options to use, like pre-selected attributes, multiple selection, search through the attributes and customise
 the whole appearance. 
-## 
 
 ## **Installation**
 
@@ -23,7 +22,7 @@ allprojects {
 }
 ```
 
-In your app projects build.gradle file add dependency:
+In your app's project build.gradle file add dependency:
 ```
 dependencies {
     compile 'com.github.emilioscy:SelectorView-Android:v0.1.0'
@@ -31,9 +30,11 @@ dependencies {
 ```
 
 ## **Main Functionalities**
-
-1. SelectorView
-2. ActivityForResult
-3. BottomFragmentDialog 
-
+ 1. SelectorView
+ 2. ObjectSelectorBuilder
+ 3. ValuesSelectorBuilder
+ 
 ### 1. SelectorView
+
+
+
