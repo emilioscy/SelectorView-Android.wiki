@@ -30,11 +30,45 @@ dependencies {
 ```
 
 ## **Main Functionalities**
- 1. SelectorView
- 2. ObjectSelectorBuilder
- 3. ValuesSelectorBuilder
+ 1. ObjectSelectorBuilder
+ 2. ValuesSelectorBuilder
+ 3. SelectorView
  
-### 1. SelectorView
+### 1. ObjectSelectorBuilder
 ![Test](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector.gif)
+
+With this functionality, you can start activity for result and show the objects you want like this :
+
+```
+public void startActivityForResult(View view) {
+        ObjectSelectorBuilder.with(this)
+                .setClass(MyObject.class)
+                .multipleSelection()
+                .setSelectedObjects(getSelectedObjects())
+                .startActivityForResult(this, getSelectorAttrsForActivitySearch());
+}
+```
+
+The first argument ```.with(this)``` is callback of class `OnObjectSelectorListener` which implements three functions.
+
+```
+   @Override
+    public void onObjectClick(long id) {
+    }
+
+    @Override
+    public void onObjectsSelected(List<Long> selectedIds) {
+    }
+
+    @Override
+    public void onObjectsUpdated(List<Long> selectedIds) {
+    }
+```
+
+The second argument is the object class (MyObject) for this case, which must extend the class `SelectorDataGetter<T>`, where T is the MyObject.
+
+
+
+
 
 
