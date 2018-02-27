@@ -34,7 +34,7 @@ dependencies {
  3. SelectorView
  
 ### 1. ObjectSelectorBuilder
-![Test](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector.gif)
+![Activity](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector.gif)
 
 With this functionality, you can start activity for result and show the objects you want like this :
 
@@ -210,6 +210,9 @@ private SelectorBDFragmentAttributes getSelectorAttrsForBottom() {
 ```
 
 The attributes for the fragment `SelectorBDFragmentAttributes` are almost the same as **Table1** (except the `homeButton`) and the **Table2**.
+
+![Fragment](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector_fragment.gif)
+
 
 
 
