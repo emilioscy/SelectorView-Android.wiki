@@ -311,6 +311,37 @@ Result :
 
 ![SelectorView](https://github.com/emilioscy/SelectorView-Android/blob/master/selector_view_example.png)
 
+If you want to use with string values then remove the lines : 
+
+```
+selector:objectClass="@string/full_package_class_name"
+```
+
+with :
+```
+selector:withValues="true"
+```
+
+and then initialise it :
+
+```
+ private void initSearchView() {
+        SelectorView selector = (SelectorView) findViewById(R.id.selectorView);
+        selector.setOnValueSelectorListener(this);
+        selector.setDisplayedValues(getDisplayedValues());
+        selector.setSelectedValue("Value 5");
+}
+
+private List<String> getDisplayedValues() {
+        List<String> array = new ArrayList<>();
+        for (int x = 0; x < 200; x++) {
+            array.add("Value " + x);
+        }
+        return array;
+}
+```
+
+
 
 
 
