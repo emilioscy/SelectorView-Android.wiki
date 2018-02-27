@@ -216,6 +216,7 @@ The attributes for the fragment `SelectorBDFragmentAttributes` are almost the sa
 ### 2. ValuesSelectorBuilder
 
 This functionality is very smiliar to the first one except that now we pass string values instead of object.
+The callback is of type `OnValuesSelectorListener`.
 
 ```
 public void showActivityForResult(View view) {
@@ -241,7 +242,71 @@ private List<String> getDisplayedValues() {
         return array;
 }
 
+@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        ValuesSelectorBuilder.with(this).registerActivityResult(requestCode, resultCode, data);
+}
+
 ```
+
+### 3. SelectorView
+
+The selectorView includes the RecyclerViewAdapter and the SearchView. You can use objects or values as well, preselect values, setMultipleSelection, selectionCounter and customise the layout using the Table2 attributes inside xml.
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:selector="http://schemas.android.com/apk/res-auto">
+
+    <com.emcy.selector.SelectorView
+         android:id="@+id/selectorView"
+         android:layout_width="250dp"
+         android:layout_height="400dp"
+         selector:isMultipleSelection="true"
+         selector:enableSearchView="true"
+         selector:searchDrawable="@drawable/ic_search_icon"
+         selector:searchCancelDrawable="@drawable/ic_clear_search"
+         selector:searchHintColor="@color/colorPrimary"
+         selector:searchHintText="@string/search_hint"
+         selector:searchTextColor="@color/colorPrimary"
+         selector:searchBackgroundColor="@color/searchViewColor"
+         selector:searchSpacerBackgroundColor="@color/white"
+         selector:searchCornerRadius="@dimen/searchViewCornerRadius"
+         selector:objectClass="@string/full_package_class_name"
+         selector:listItemHeight="@dimen/list_item_height"
+         selector:textNormalColor="@color/colorPrimary"
+         selector:textSelectedColor="@color/colorPrimary"
+         selector:textSize="@dimen/text_size"
+         selector:textMarginStartPercent="0.04"
+         selector:listItemBackgroundColor="@color/white"
+         selector:normalTickColor="@color/black"
+         selector:tickDrawable="@drawable/ic_done_blue"
+         selector:tickMarginEndPercent="0.96"
+         selector:listItemSeparatorColor="@color/colorPrimary"
+         selector:listItemSeparatorHeight="@dimen/separator_height"
+         app:layout_constraintLeft_toLeftOf="parent"
+         app:layout_constraintRight_toRightOf="parent"
+         app:layout_constraintTop_toTopOf="parent" />
+
+</android.support.constraint.ConstraintLayout>
+
+```
+
+Then init the searchView :
+
+```
+private void initSearchView() {
+        SelectorView selector = (SelectorView) findViewById(R.id.selectorView);
+        selector.setOnObjectSelectorListener(this);
+        selector.setSelectedObject(3);
+}
+```
+
 
 
 
