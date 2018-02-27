@@ -131,7 +131,46 @@ private SelectorActivityAttributes getSelectorAttrsForActivity() {
 ```
 
 This are all the attributes that can be used to customise the selector.
+**Table 1**
+| Attribute         | Type                | Description  |
+| -------------     |:-------------:      | -----:       |
+| setActivityTheme  |int @StyleRes            |Activity for result theme|
+| setToolbarColor   |int @ColorRes            | ToolBar color        |
+| setTitleText     | int @StringRes           | Title       |
+| setTitleTextSize  | int @DimenRes           | Title text size       |
+| setTitleTextColor     | int @ColorRes           | Title text color      |
+| setDoneButtonText     | int @StringRes           | Done button text       |
+| setDoneButtonTextSize     | int @DimenRes           | Done button text size       |
+| setDoneButtonTextColor     | int @ColorRes           | Done button text color       |
+| setDoneDrawable     | int @DrawableRes           | Uses drawable instead of done button|
+| setClearButtonText     | int @StringRes           | Clear button text       |
+| setClearButtonTextSize     | int @DimenRes           | Clear button text size       |
+| setClearButtonTextColor     | int @ColorRes           | Clear button text color       |
+| setClearDrawable     | int @DrawableRes           | Uses drawable instead of clear button|
+| setBackArrowColor     | int @ColorRes           | Home button tint color       |
+| enableSelectedItemsCount     |            | Enables the selected objects count        |
 
+You can also edit the list item of the adapter using the following attributes :
+
+**Table 2**
+| Attribute         | Type                | Description  |
+| -------------     |:-------------:      | -----:       |
+| setListItemHeight  |int @DimenRes            |Single adapter item height|
+| setTextNormalColor   |int @ColorRes            | Normal text color       |
+| setTextSelectedColor     | int @ColorRes           | Selected text color       |
+
+| setTitleTextSize  | int @DimenRes           | Title text size       |
+| setTitleTextColor     | int @ColorRes           | Title text color      |
+| setDoneButtonText     | int @StringRes           | Done button text       |
+| setDoneButtonTextSize     | int @DimenRes           | Done button text size       |
+| setDoneButtonTextColor     | int @ColorRes           | Done button text color       |
+| setDoneDrawable     | int @DrawableRes           | Uses drawable instead of done button|
+| setClearButtonText     | int @StringRes           | Clear button text       |
+| setClearButtonTextSize     | int @DimenRes           | Clear button text size       |
+| setClearButtonTextColor     | int @ColorRes           | Clear button text color       |
+| setClearDrawable     | int @DrawableRes           | Uses drawable instead of clear button|
+| setBackArrowColor     | int @ColorRes           | Home button tint color       |
+| enableSelectedItemsCount     |            | Enables the selected objects count        |
 
 
 
