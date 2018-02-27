@@ -71,7 +71,9 @@ The second argument is the object class (MyObject) for this case, which must ext
 3) getData()
 
 The first one is the variable which is going to be displayed on the adapter. The second is the unique id of the object, 
-which is going to return as a result at the end, or even pre select specific objects. The getData methods get as argument a list of type `T`, in this case `List<MyObject>` which are the data of the adapter. This list can be loaded from the database usually and it is executed asynchronously (for this example i created dummy data). 
+which is going to return as a result at the end, or even pre select specific objects. The getData methods get as argument a list of type `T`, in this case `List<MyObject>` which are the data of the adapter. This list can be loaded from the database usually and it is executed asynchronously (for this example i created dummy data).
+
+_Note: Empty constructor is needed. _
 
 ```
 public class MyObject extends SelectorDataGetter<MyObject> {
@@ -111,6 +113,24 @@ public class MyObject extends SelectorDataGetter<MyObject> {
     }
 }
 ```
+
+Next we have `.multipleSelection()`. This indicates that the user has the option to select multiple objects. If there are preselected objects then call `.setSelectedObjects(x)`, where x may be `long selectedObject` or `List<Long> selectedObjects` or `Long... selectedValues`. You cannot set multiple preselected objects without using `.multipleSelection()` but you can use it vise versa.
+
+Then we have to call startActivityForResult to show the selector passing as first argument the instance of the activity or fragment . If you want to customise the selector the use the builder `SelectorActivityAttributes` as a second argument like the example below, otherwise pass null.
+
+```
+private SelectorActivityAttributes getSelectorAttrsForActivity() {
+        return SelectorActivityAttributes.instance()
+                .setTextNormalColor(R.color.black)
+                .setNormalTickColor(R.color.black)
+                .setBackArrowColor(R.color.blue)
+                .enableSelectedItemsCount()
+                .setTextMarginStartPercent(0.04f)
+                .setTickMarginEndPercent(0.96f);
+    }
+```
+
+
 
 
 
