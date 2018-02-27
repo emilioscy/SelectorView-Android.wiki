@@ -141,7 +141,7 @@ This are all the attributes that can be used to customise the selector.
 **Table 1**
 
 | Attribute         | Type                | Description  |
-| -------------     |:-------------:      | -----:       |
+| :-------------:     |:-------------:      | :-----:       |
 | setActivityTheme  |int @StyleRes            |Activity for result theme|
 | setToolbarColor   |int @ColorRes            | ToolBar color        |
 | setTitleText     | int @StringRes           | Title       |
@@ -163,7 +163,7 @@ You can also edit the list item of the adapter using the following attributes :
 **Table 2**
 
 | Attribute         | Type                | Description  |
-| -------------     |:-------------:      | -----:       |
+| :-------------:    |:-------------:      | :-----:       |
 | setListItemHeight  |int @DimenRes            |RecyclerView item height|
 | setTextNormalColor   |int @ColorRes            | Normal text color       |
 | setTextSelectedColor     | int @ColorRes           | Selected text color       |
@@ -208,6 +208,7 @@ private SelectorBDFragmentAttributes getSelectorAttrsForBottom() {
                 .setTickMarginEndPercent(0.96f);
 }
 ```
+_Note: Do not create the builder in `onCreate()` method of the activity or fragment if `savedInstanceState` is not null, or the fragment will be inflated every time the method gets called._
 
 The attributes for the fragment `SelectorBDFragmentAttributes` are almost the same as **Table1** (except the `homeButton`) and the **Table2**.
 
@@ -311,7 +312,7 @@ Result :
 
 ![SelectorView](https://github.com/emilioscy/SelectorView-Android/blob/master/selector_view_example.png)
 
-If you want to use with string values then remove the lines : 
+If you want to use with string values then replace the line: 
 
 ```
 selector:objectClass="@string/full_package_class_name"
@@ -322,7 +323,7 @@ with :
 selector:withValues="true"
 ```
 
-and then initialise it :
+and then initialise it in the class:
 
 ```
  private void initSearchView() {
@@ -340,6 +341,16 @@ private List<String> getDisplayedValues() {
         return array;
 }
 ```
+
+Other methods of SearchView:
+
+| Method         | Argument|Description  |
+| :-------------:     |:-------------:      | :-----:|
+| clearSelection()  ||clear the selected objects or values|
+| getSelected()     | |returns the selected objects or values with the callback|
+| setQuery()    |String query |set manually search query       |
+| setClass()    |int @StringRes |set manually the object class       |
+
 
 
 
