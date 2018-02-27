@@ -6,8 +6,7 @@ This library was developed for fast and easy build of a list of attributes for s
 
 The main idea is to pass the values that you want to display to the user and get a callback with the selected attributes.
 
-There many are options to use, like pre-selected attributes, multiple selection, search through the attributes and customise
-the whole appearance. 
+There many are options to use, like pre-selected attributes, multiple selection, search through the attributes and customise the whole appearance. 
 
 ## **Installation**
 
@@ -116,7 +115,15 @@ public class MyObject extends SelectorDataGetter<MyObject> {
 
 Next we have `.multipleSelection()`. This indicates that the user has the option to select multiple objects. If there are preselected objects then call `.setSelectedObjects(x)`, where x may be `long selectedObject` or `List<Long> selectedObjects` or `Long... selectedValues`. You cannot set multiple preselected objects without using `.multipleSelection()` but you can use it vise versa.
 
-Then we have to call startActivityForResult to show the selector passing as first argument the instance of the activity or fragment . If you want to customise the selector the use the builder `SelectorActivityAttributes` as a second argument like the example below, otherwise pass null.
+Then we have to call startActivityForResult to show the selector passing as first argument the instance of the activity or fragment . If you want to customise the selector the use the builder `SelectorActivityAttributes` as a second argument like the example below, otherwise pass null. Also override `OnActivityResult` result as below :
+
+```
+@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        ObjectSelectorBuilder.with(this).registerActivityResult(requestCode, resultCode, data);
+    }
+```
 
 ```
 private SelectorActivityAttributes getSelectorAttrsForActivity() {
@@ -132,6 +139,7 @@ private SelectorActivityAttributes getSelectorAttrsForActivity() {
 
 This are all the attributes that can be used to customise the selector.
 **Table 1**
+
 | Attribute         | Type                | Description  |
 | -------------     |:-------------:      | -----:       |
 | setActivityTheme  |int @StyleRes            |Activity for result theme|
@@ -153,27 +161,55 @@ This are all the attributes that can be used to customise the selector.
 You can also edit the list item of the adapter using the following attributes :
 
 **Table 2**
+
 | Attribute         | Type                | Description  |
 | -------------     |:-------------:      | -----:       |
-| setListItemHeight  |int @DimenRes            |Single adapter item height|
+| setListItemHeight  |int @DimenRes            |RecyclerView item height|
 | setTextNormalColor   |int @ColorRes            | Normal text color       |
 | setTextSelectedColor     | int @ColorRes           | Selected text color       |
+| textSize  | int @DimenRes           | Text size       |
+| setTextMarginStartPercent     | float margin           |The text margin start as percentage of it's parent|
+| setListItemBackgroundColor     | int @ColorRes           | RecyclerView item color      |
+| setNormalTickColor     | int @ColorRes           | The color of the selected object drawable (tick) |
+| setTickDrawable     | int @DrawableRes           | Selected object drawable       |
+| setTickMarginEndPercent     | float margin          | The tick margin end as percentage of it's parent|
+| setListItemSeparatorColor     | int @ColorRes           | The separator color      |
+| setListItemSeparatorHeight     | int @DimenRes           | Separator height       |
+| setEnableSearchView     | boolean showSearchView          | Enables searchView|
+| setSearchDrawable     | int @DrawableRes           | Search icon|
+| setSearchCancelDrawable     | int @DrawableRes           | Search cancel icon      |
+| setSearchHintColor     |     int @ColorRes       | searchView hint color|
+| setSearchHintText     |     int @StringRes       | searchView hint|
+| setSearchTextColor     |     int @ColorRes       | searchView text color|
+| setSearchBackgroundColor     |     int @ColorRes       | searchView background color|
+| setSearchSpacerBackgroundColor     |     int @ColorRes       | spacer color between toolbar and adapter|
+| setSearchCornerRadius     |     int @DimenRes       | searchView cornerRadius|
+| setSearchWidth     |     int @DimenRes       | searchView width|
+| setSearchHeight     |     int @DimenRes       | searchView height|
+| setSearchMargins     |int @DimenRes,int @DimenRes,int @DimenRes,int @DimenRes| searchView margin left, top, right, bottom|
 
-| setTitleTextSize  | int @DimenRes           | Title text size       |
-| setTitleTextColor     | int @ColorRes           | Title text color      |
-| setDoneButtonText     | int @StringRes           | Done button text       |
-| setDoneButtonTextSize     | int @DimenRes           | Done button text size       |
-| setDoneButtonTextColor     | int @ColorRes           | Done button text color       |
-| setDoneDrawable     | int @DrawableRes           | Uses drawable instead of done button|
-| setClearButtonText     | int @StringRes           | Clear button text       |
-| setClearButtonTextSize     | int @DimenRes           | Clear button text size       |
-| setClearButtonTextColor     | int @ColorRes           | Clear button text color       |
-| setClearDrawable     | int @DrawableRes           | Uses drawable instead of clear button|
-| setBackArrowColor     | int @ColorRes           | Home button tint color       |
-| enableSelectedItemsCount     |            | Enables the selected objects count        |
+You can also show the same data with the same builder in `BottomSheetDialogFragment` using :
 
+```
+public void startActivityForResult(View view) {
+        ObjectSelectorBuilder.with(this)
+                .setClass(MyObject.class)
+                .multipleSelection()
+                .setSelectedObjects(getSelectedObjects())
+                .showBottomDialogFragment(this, getSelectorAttrsForBottom());
+}
 
+private SelectorBDFragmentAttributes getSelectorAttrsForBottom() {
+        return SelectorBDFragmentAttributes.instance()
+                .setTextNormalColor(R.color.black)
+                .setNormalTickColor(R.color.black)
+                .enableSelectedItemsCount()
+                .setTextMarginStartPercent(0.04f)
+                .setTickMarginEndPercent(0.96f);
+    }
+```
 
+The attributes for the fragment `SelectorBDFragmentAttributes` are almost the same as **Table1** (except the `homeButton`) and the **Table2**.
 
 
 
