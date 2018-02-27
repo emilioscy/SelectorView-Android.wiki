@@ -35,6 +35,6 @@ dependencies {
  3. ValuesSelectorBuilder
  
 ### 1. SelectorView
-![Test](https://github.com/emilioscy/SelectorView-Android/blob/master/Screenshot_20180225-115156.jpg)
+![Test](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector.gif)
 
 
