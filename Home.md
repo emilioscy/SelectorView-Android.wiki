@@ -307,6 +307,12 @@ private void initSearchView() {
 }
 ```
 
+Result :
+
+![SelectorView](https://github.com/emilioscy/SelectorView-Android/blob/master/selector_view_example.png)
+
+
+
 
 
 
