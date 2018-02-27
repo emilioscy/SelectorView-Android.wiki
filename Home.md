@@ -34,7 +34,7 @@ dependencies {
  3. SelectorView
  
 ### 1. ObjectSelectorBuilder
-![Activity](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector.gif)
+![Activity](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector_activity.gif)
 
 With this functionality, you can start activity for result and show the objects you want like this :
 
@@ -191,7 +191,7 @@ You can also edit the list item of the adapter using the following attributes :
 You can also show the same data with the same builder in `BottomSheetDialogFragment` using :
 
 ```
-public void startActivityForResult(View view) {
+public void showBottomFragment(View view) {
         ObjectSelectorBuilder.with(this)
                 .setClass(MyObject.class)
                 .multipleSelection()
@@ -206,12 +206,42 @@ private SelectorBDFragmentAttributes getSelectorAttrsForBottom() {
                 .enableSelectedItemsCount()
                 .setTextMarginStartPercent(0.04f)
                 .setTickMarginEndPercent(0.96f);
-    }
+}
 ```
 
 The attributes for the fragment `SelectorBDFragmentAttributes` are almost the same as **Table1** (except the `homeButton`) and the **Table2**.
 
 ![Fragment](https://github.com/emilioscy/SelectorView-Android/blob/master/object_selector_fragment.gif)
+
+### 2. ValuesSelectorBuilder
+
+This functionality is very smiliar to the first one except that now we pass string values instead of object.
+
+```
+public void showActivityForResult(View view) {
+        ValuesSelectorBuilder.with(this)
+                .setDisplayValues(getDisplayedValues())
+                .multipleSelection()
+                .setSelectedValues(getSelectedValues())
+                .startActivityForResult(this, getSelectorAttrsForActivity());
+}
+
+private List<String> getSelectedValues() {
+        List<String> stringList = new ArrayList<>();
+        stringList.add("Value 2");
+        stringList.add("Value 4");
+        return stringList;
+}
+
+private List<String> getDisplayedValues() {
+        List<String> array = new ArrayList<>();
+        for (int x = 0; x < 200; x++) {
+            array.add("Value " + x);
+        }
+        return array;
+}
+
+```
 
 
 
