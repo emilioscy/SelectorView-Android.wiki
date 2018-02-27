@@ -73,7 +73,7 @@ The second argument is the object class (MyObject) for this case, which must ext
 The first one is the variable which is going to be displayed on the adapter. The second is the unique id of the object, 
 which is going to return as a result at the end, or even pre select specific objects. The getData methods get as argument a list of type `T`, in this case `List<MyObject>` which are the data of the adapter. This list can be loaded from the database usually and it is executed asynchronously (for this example i created dummy data).
 
-_Note: Empty constructor is needed. _
+_Note: Empty constructor is needed._
 
 ```
 public class MyObject extends SelectorDataGetter<MyObject> {
@@ -129,6 +129,9 @@ private SelectorActivityAttributes getSelectorAttrsForActivity() {
                 .setTickMarginEndPercent(0.96f);
     }
 ```
+
+This are all the attributes that can be used to customise the selector.
+
 
 
 
