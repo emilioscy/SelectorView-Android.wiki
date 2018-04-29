@@ -147,6 +147,7 @@ This are all the attributes that can be used to customise the selector.
 | setTitleText     | int @StringRes           | Title       |
 | setTitleTextSize  | int @DimenRes           | Title text size       |
 | setTitleTextColor     | int @ColorRes           | Title text color      |
+| setTitleFont | String fontPath | Title font
 | setDoneButtonText     | int @StringRes           | Done button text       |
 | setDoneButtonTextSize     | int @DimenRes           | Done button text size       |
 | setDoneButtonTextColor     | int @ColorRes           | Done button text color       |
@@ -156,6 +157,7 @@ This are all the attributes that can be used to customise the selector.
 | setClearButtonTextColor     | int @ColorRes           | Clear button text color       |
 | setClearDrawable     | int @DrawableRes           | Uses drawable instead of clear button|
 | setBackArrowColor     | int @ColorRes           | Home button tint color       |
+|setActionButtonsFont | String fontPath | Clear and Done buttons font
 | enableSelectedItemsCount     |            | Enables the selected objects count        |
 
 You can also edit the list item of the adapter using the following attributes :
