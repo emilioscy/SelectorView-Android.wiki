@@ -171,6 +171,7 @@ You can also edit the list item of the adapter using the following attributes :
 | setTextSelectedColor     | int @ColorRes           | Selected text color       |
 | textSize  | int @DimenRes           | Text size       |
 | setTextMarginStartPercent     | float margin           |The text margin start as percentage of it's parent|
+| setTextFont | String fontPath | The list item text font|
 | setListItemBackgroundColor     | int @ColorRes           | RecyclerView item color      |
 | setNormalTickColor     | int @ColorRes           | The color of the selected object drawable (tick) |
 | setTickDrawable     | int @DrawableRes           | Selected object drawable       |
@@ -189,6 +190,7 @@ You can also edit the list item of the adapter using the following attributes :
 | setSearchWidth     |     int @DimenRes       | searchView width|
 | setSearchHeight     |     int @DimenRes       | searchView height|
 | setSearchMargins     |int @DimenRes,int @DimenRes,int @DimenRes,int @DimenRes| searchView margin left, top, right, bottom|
+| setSearchFont | String fontPath | searchView text font|
 
 You can also show the same data with the same builder in `BottomSheetDialogFragment` using :
 
@@ -292,6 +294,8 @@ The selectorView includes the RecyclerViewAdapter and the SearchView. You can us
          selector:tickMarginEndPercent="0.96"
          selector:listItemSeparatorColor="@color/colorPrimary"
          selector:listItemSeparatorHeight="@dimen/separator_height"
+         selector:textFont="fonts/Roboto-BoldItalic.ttf"
+         selector:searchTextFont="fonts/Roboto-ThinItalic.ttf"
          app:layout_constraintLeft_toLeftOf="parent"
          app:layout_constraintRight_toRightOf="parent"
          app:layout_constraintTop_toTopOf="parent" />
